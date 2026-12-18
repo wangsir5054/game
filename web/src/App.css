@@ -1,0 +1,348 @@
+/* ---------- 登录 ---------- */
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(360px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.login-card h1 {
+  font-size: 22px;
+}
+
+.login-card p {
+  margin: 0 0 8px;
+}
+
+.login-card label {
+  font-weight: 500;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hint.bad {
+  color: var(--bad);
+}
+
+/* ---------- 大厅布局 ---------- */
+
+.lobby {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'top top'
+    'map side';
+}
+
+@media (max-width: 860px) {
+  .lobby {
+    height: auto;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'top' 'map' 'side';
+  }
+}
+
+.topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.topbar h1 {
+  font-size: 16px;
+}
+
+.topbar .ghost {
+  margin-left: auto;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.me {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.me::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.status-online {
+  color: var(--ok);
+}
+
+.status-connecting,
+.status-reconnecting {
+  color: var(--warn);
+}
+
+.status-kicked {
+  color: var(--bad);
+}
+
+/* ---------- 地图 ---------- */
+
+.map-wrap {
+  grid-area: map;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.map {
+  --cell: min(calc((100vh - 140px) / var(--n)), calc((100vw - 420px) / var(--n)), 32px);
+  position: relative;
+  width: calc(var(--cell) * var(--n));
+  height: calc(var(--cell) * var(--n));
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+@media (max-width: 860px) {
+  .map {
+    --cell: calc((100vw - 48px) / var(--n));
+  }
+}
+
+.token {
+  position: absolute;
+  left: calc(var(--x) * var(--cell));
+  top: calc(var(--y) * var(--cell));
+  width: var(--cell);
+  height: var(--cell);
+  display: grid;
+  place-items: center;
+  transition:
+    left 120ms ease-out,
+    top 120ms ease-out;
+}
+
+.token::before {
+  content: '';
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.token.self::before {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--c);
+}
+
+.token.self {
+  z-index: 1;
+}
+
+.token .label {
+  position: absolute;
+  bottom: 100%;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.token.self .label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hint-keys {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ---------- 侧栏 ---------- */
+
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.panel {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel h2 {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.player {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.player:hover:not(:disabled),
+.player.active {
+  background: var(--bg);
+}
+
+.player:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.player i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.player .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player .pos {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  border-bottom: 0;
+}
+
+.log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+  overflow-wrap: anywhere;
+}
+
+.entry.system {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.entry.error {
+  color: var(--bad);
+  font-size: 12px;
+}
+
+.entry .tag {
+  font-size: 11px;
+  padding: 0 5px;
+  margin-right: 6px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.composer {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.composer select {
+  flex: none;
+  max-width: 110px;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- 被顶号提示 ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.dialog {
+  width: min(340px, calc(100% - 32px));
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.dialog p {
+  margin: 8px 0 16px;
+}

@@ -1,0 +1,12 @@
+# 编辑器扩展生成的运行时文件
+.github/modernize/.runtime/
+
+# Go 构建产物
+*.exe
+/go_test4
+
+# 系统 / 编辑器
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
